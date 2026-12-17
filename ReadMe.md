@@ -33,9 +33,8 @@ index.html                  the page (markup + a small inline script)
 wp-content/
   themes/css, assets/       site styles (UIkit, theme, wedding, style.css)
   themes/js/                UIkit, AOS and main-wedding8a54.js (sliders, lightbox, animations)
-  themes/font/              SVN-Gilroy
   pic/                      favicon and dress-code icons
-  vendor/                   pinned copies of Swiper, Fancybox, lazysizes, Remix Icon (see VERSIONS.md)
+  vendor/                   pinned copies of Swiper, Fancybox, lazysizes, Remix Icon and the fonts (see VERSIONS.md)
 nginx.conf                  gzip, cache headers, no dotfiles
 Dockerfile, .dockerignore   image with only the site files
 Jenkinsfile                 build, smoke test, push, deploy, Telegram notifications
@@ -50,6 +49,7 @@ tools/                      qr_code.py (QR for the printed cards), cwebp-jpg.bat
 - **AOS**: scroll animations (once, and off for visitors who prefer reduced motion).
 - **lazysizes**: lazy loading of images, backgrounds and video posters.
 - **Remix Icon**: icons.
+- **Fonts**: Be Vietnam Pro (text), Noto Serif Display (titles) and WindSong (script), self-hosted as woff2.
 
 ---
 
@@ -91,7 +91,7 @@ docker run -d --name wedding --network yan --restart=unless-stopped yamiannephil
 
 Builds from the old pipeline only ever had `:latest`, so they have no commit tag. To go back to one of those, revert the commits and push; the pipeline rebuilds that version and tags it.
 
-The printed QR code (`tools/qr_code.py`) points to `https://www.yamiannephilim.com/wedding-card`. That route has to keep reaching this container.
+The printed QR code (`tools/qr_code.py`, needs `pip install "qrcode[pil]"`) points to `https://www.yamiannephilim.com/wedding-card`. That route has to keep reaching this container.
 
 ---
 
@@ -117,8 +117,7 @@ Naming: `image/NNNN.webp` is the full photo opened in the lightbox, `image/NNNN_
    aws s3 cp NNNN_1.webp s3://tynab.wedding/image/ --content-type image/webp --cache-control "public, max-age=2592000"
    ```
 
-3. Copy one `swiper-slide` block in `index.html` (in `#album` or `#wedding-gallery`), change the two URLs and the number in its `aria-label`.
-4. Add the thumbnail URL to the `resources` preload list at the end of `index.html`. Do not add the full-size photo; Fancybox loads it on demand.
+3. Copy one `swiper-slide` block in `index.html` (in `#album` or `#wedding-gallery`), change the two URLs and the number in its `aria-label`. lazysizes loads the thumbnail about a screen before it scrolls into view, and Fancybox loads the full-size photo when it opens.
 
 ### Make the existing media lighter (one-off, recommended)
 
@@ -152,5 +151,6 @@ Naming: `image/NNNN.webp` is the full photo opened in the lightbox, `image/NNNN_
 ## Credits
 
 - **Icons**: Remix Icon.
+- **Fonts**: Be Vietnam Pro, Noto Serif Display and WindSong, all under the SIL Open Font License 1.1 (license next to each font in `wp-content/vendor/`).
 - **Libraries**: Swiper, Fancybox, lazysizes and Remix Icon are pinned copies; their versions and licenses are in `wp-content/vendor/VERSIONS.md`. UIkit and AOS (both MIT) ship with the theme in `wp-content/themes/`.
 - **Inspiration**: special thanks to the creativity of **[nguyenminhdat](https://github.com/nguyenminhdat)**.
