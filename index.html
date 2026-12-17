@@ -25,6 +25,10 @@
     <link rel="preconnect" href="https://s3.ap-southeast-1.amazonaws.com">
 
     <script>
+        // load lazy images, backgrounds and posters about a screen before they scroll into view
+        window.lazySizesConfig = window.lazySizesConfig || {};
+        window.lazySizesConfig.expand = 1000;
+
         // must be registered before lazysizes, which can unveil elements while the page is still parsing
         document.addEventListener('lazybeforeunveil', function (e) {
             const element = e.target;
@@ -46,11 +50,15 @@
             position: relative;
             z-index: 9999;
         }
-
-        body::-webkit-scrollbar {
-            display: none;
-        }
     </style>
+
+    <noscript>
+        <style>
+            #welcome-modal {
+                display: none;
+            }
+        </style>
+    </noscript>
 
     <script>
         // back in the same tab: hide the welcome gate before it paints
@@ -62,6 +70,9 @@
     <link rel="stylesheet" href="wp-content/themes/css/uikit.min8a54.css">
     <link rel="stylesheet" href="wp-content/themes/css/reset18a54.css">
     <link rel="stylesheet" href="wp-content/vendor/remixicon-4.0.0/remixicon.css">
+    <link rel="stylesheet" href="wp-content/vendor/be-vietnam-pro-5.3.1/fonts.css">
+    <link rel="stylesheet" href="wp-content/vendor/noto-serif-display-5.3.1/fonts.css">
+    <link rel="stylesheet" href="wp-content/vendor/windsong-5.3.1/fonts.css">
     <link rel="stylesheet" href="wp-content/themes/css/reset-wedding8a54.css">
     <link rel="stylesheet" href="wp-content/vendor/fancybox-5.0.36/fancybox.css">
     <link rel="stylesheet" href="wp-content/vendor/swiper-11.2.10/swiper-bundle.min.css">
@@ -78,8 +89,7 @@
     <link rel="stylesheet" href="wp-content/themes/assets/style.css">
 </head>
 
-<body
-    class="mau-thiep-template mau-thiep-template-templates mau-thiep-template-korea mau-thiep-template-templateskorea-php single single-mau-thiep postid-154 no-sidebar">
+<body>
     <div id="welcome-modal" role="dialog" aria-modal="true" aria-labelledby="welcome-title">
         <div class="welcome-dialog">
             <h2 id="welcome-title">
@@ -115,7 +125,7 @@
 
                     <div class="banner-name" role="heading" aria-level="1">
                         An Yami<br>
-                        &<br>
+                        &amp;<br>
                         Thu Buzzy
                     </div>
 
@@ -355,13 +365,13 @@
                                     </span>
 
                                     <span class="invi_date_number">
-                                        <p class="invi_date">
+                                        <span class="invi_date">
                                             27
-                                        </p>/
+                                        </span>/
 
-                                        <p class="invi_month">
+                                        <span class="invi_month">
                                             02
-                                        </p>
+                                        </span>
                                     </span>
 
                                     <span class="invi_year_text">
@@ -418,13 +428,13 @@
                                     </span>
 
                                     <span class="invi_date_number">
-                                        <p class="invi_date">
+                                        <span class="invi_date">
                                             16
-                                        </p>/
+                                        </span>/
 
-                                        <p class="invi_month">
+                                        <span class="invi_month">
                                             03
-                                        </p>
+                                        </span>
                                     </span>
 
                                     <span class="invi_year_text">
@@ -483,9 +493,9 @@
 
                                 <div>
                                     <div class="dress-content uk-text-left uk-margin-left">
-                                        <h2 class="dress-time">
+                                        <div class="dress-time uk-h2">
                                             09:00 AM
-                                        </h2>
+                                        </div>
 
                                         <h3 class="dress-title uk-text-default uk-margin-remove">
                                             Warm Welcome
@@ -510,9 +520,9 @@
 
                                 <div>
                                     <div class="dress-content uk-text-left uk-margin-left">
-                                        <h2 class="dress-time">
+                                        <div class="dress-time uk-h2">
                                             09:30 AM
-                                        </h2>
+                                        </div>
 
                                         <h3 class="dress-title uk-text-default uk-margin-remove">
                                             Capture the Moments
@@ -537,9 +547,9 @@
 
                                 <div>
                                     <div class="dress-content uk-text-left uk-margin-left">
-                                        <h2 class="dress-time">
+                                        <div class="dress-time uk-h2">
                                             10:00 AM
-                                        </h2>
+                                        </div>
 
                                         <h3 class="dress-title uk-text-default uk-margin-remove">
                                             Champagne Ceremony
@@ -564,9 +574,9 @@
 
                                 <div>
                                     <div class="dress-content uk-text-left uk-margin-left">
-                                        <h2 class="dress-time">
+                                        <div class="dress-time uk-h2">
                                             10:30 AM
-                                        </h2>
+                                        </div>
 
                                         <h3 class="dress-title uk-text-default uk-margin-remove">
                                             Party &amp; Dancing
@@ -836,9 +846,6 @@
                     </a>
                 </div>
             </div>
-
-            <div class="swiper-pagination">
-            </div>
         </div>
     </section>
     <!-- END ALBUM -->
@@ -884,9 +891,9 @@
     <!-- GIFTS -->
     <section id="gift" class="section-gift" style="display:block">
         <div class="container">
-            <h5 class="uk-text-center script-font uk-text-cappercase">
+            <h2 class="uk-h5 uk-text-center script-font">
                 GIFTS FOR THE BRIDE AND GROOM
-            </h5>
+            </h2>
 
             <a href="#box-gift" data-fancybox="" class="btn btn-primary" aria-label="Show the gift QR code">
                 <svg width="54" height="54" viewBox="0 0 256 256" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -1038,9 +1045,6 @@
                     </a>
                 </div>
             </div>
-
-            <div class="swiper-pagination">
-            </div>
         </div>
     </section>
     <!-- END WEDDING GALLERY -->
@@ -1120,67 +1124,6 @@
 
         // Background music vs. videos: one source of truth (audio element events)
         let userMuted = false;
-        const videos = [...document.querySelectorAll('video')];
-        const anyVideoPlaying = () => videos.some((v) => !v.paused && !v.ended);
-
-        const syncAudioIcon = () => {
-            if (!audio) return;
-            toggleIcon?.classList.toggle('ri-volume-mute-fill', audio.paused);
-            toggleIcon?.classList.toggle('ri-volume-up-fill', !audio.paused);
-            toggleAudioBtn?.setAttribute('aria-label', audio.paused ? 'Play background music' : 'Pause background music');
-        };
-        audio?.addEventListener('play', syncAudioIcon);
-        audio?.addEventListener('pause', syncAudioIcon);
-        syncAudioIcon();
-
-        toggleAudioBtn?.addEventListener('click', () => {
-            if (!audio) return;
-            userMuted = !audio.paused;
-            userMuted ? audio.pause() : audio.play().catch(() => {});
-        });
-
-        videos.forEach((video) => {
-            video.addEventListener('play', () => {
-                videos.forEach((v) => v !== video && v.pause());
-                toggleAudioBtn.disabled = true;
-                audio?.pause();
-            });
-
-            // 'pause' also fires right before 'ended', so one listener covers both
-            video.addEventListener('pause', () => {
-                if (anyVideoPlaying()) return;
-                toggleAudioBtn.disabled = false;
-                if (!userMuted) audio?.play().catch(() => {});
-            });
-        });
-
-        // "Together for" counter, counting up from the wedding ceremony
-        const togetherCounter = document.getElementById('together-counter');
-
-        if (togetherCounter) {
-            const since = Date.parse(togetherCounter.dataset.since);
-            const units = Object.fromEntries([...togetherCounter.querySelectorAll('[data-unit]')].map((el) => [el.dataset.unit, el]));
-            const pad = (n) => String(n).padStart(2, '0');
-
-            const renderTogether = () => {
-                const total = Math.max(0, Math.floor((Date.now() - since) / 1000));
-                const days = String(Math.floor(total / 86400));
-
-                units.days.textContent = days;
-                units.hours.textContent = pad(Math.floor(total / 3600) % 24);
-                units.minutes.textContent = pad(Math.floor(total / 60) % 60);
-                units.seconds.textContent = pad(total % 60);
-                togetherCounter.style.setProperty('--counter-chars', Math.max(2, days.length));
-            };
-
-            // re-arm just after each second boundary, so a late tick cannot skip or repeat a second
-            const tick = () => {
-                renderTogether();
-                setTimeout(tick, 1020 - ((Date.now() - since) % 1000));
-            };
-
-            tick();
-        }
 
         // Welcome gate: once per tab session; the page behind it is inert while it is open
         const pageRegions = [...document.body.children].filter((el) => el !== welcomeModal && el.tagName !== 'SCRIPT');
@@ -1228,89 +1171,67 @@
             closeWelcome();
         }
 
-        const resources = [
-            "https://s3.ap-southeast-1.amazonaws.com/tynab.wedding/image/9115.webp",
-            //
-            "https://s3.ap-southeast-1.amazonaws.com/tynab.wedding/image/9451.webp",
-            "https://s3.ap-southeast-1.amazonaws.com/tynab.wedding/image/9636.webp",
-            //
-            "https://s3.ap-southeast-1.amazonaws.com/tynab.wedding/image/9267.webp",
-            //
-            "https://s3.ap-southeast-1.amazonaws.com/tynab.wedding/image/9667.webp",
-            "https://s3.ap-southeast-1.amazonaws.com/tynab.wedding/image/8772.webp",
-            //
-            "wp-content/pic/1.png",
-            "wp-content/pic/2.png",
-            "wp-content/pic/3.png",
-            "wp-content/pic/4.png",
-            //
-            "https://s3.ap-southeast-1.amazonaws.com/tynab.wedding/image/8430.webp",
-            //
-            "https://s3.ap-southeast-1.amazonaws.com/tynab.wedding/image/2020.webp",
-            "https://s3.ap-southeast-1.amazonaws.com/tynab.wedding/image/2021.webp",
-            "https://s3.ap-southeast-1.amazonaws.com/tynab.wedding/image/2022.webp",
-            "https://s3.ap-southeast-1.amazonaws.com/tynab.wedding/image/2023.webp",
-            "https://s3.ap-southeast-1.amazonaws.com/tynab.wedding/image/2024.webp",
-            //
-            "https://s3.ap-southeast-1.amazonaws.com/tynab.wedding/image/8309_1.webp",
-            "https://s3.ap-southeast-1.amazonaws.com/tynab.wedding/image/9629_1.webp",
-            "https://s3.ap-southeast-1.amazonaws.com/tynab.wedding/image/8577_1.webp",
-            "https://s3.ap-southeast-1.amazonaws.com/tynab.wedding/image/8728_1.webp",
-            "https://s3.ap-southeast-1.amazonaws.com/tynab.wedding/image/8867_1.webp",
-            "https://s3.ap-southeast-1.amazonaws.com/tynab.wedding/image/8742_1.webp",
-            "https://s3.ap-southeast-1.amazonaws.com/tynab.wedding/image/8979_1.webp",
-            "https://s3.ap-southeast-1.amazonaws.com/tynab.wedding/image/8924_1.webp",
-            "https://s3.ap-southeast-1.amazonaws.com/tynab.wedding/image/9001_1.webp",
-            "https://s3.ap-southeast-1.amazonaws.com/tynab.wedding/image/9043_1.webp",
-            "https://s3.ap-southeast-1.amazonaws.com/tynab.wedding/image/9255_1.webp",
-            "https://s3.ap-southeast-1.amazonaws.com/tynab.wedding/image/9616_1.webp",
-            "https://s3.ap-southeast-1.amazonaws.com/tynab.wedding/image/9514_1.webp",
-            "https://s3.ap-southeast-1.amazonaws.com/tynab.wedding/image/9362_1.webp",
-            "https://s3.ap-southeast-1.amazonaws.com/tynab.wedding/image/9554_1.webp",
-            //
-            "https://s3.ap-southeast-1.amazonaws.com/tynab.wedding/image/0.webp",
-            "https://s3.ap-southeast-1.amazonaws.com/tynab.wedding/image/1.webp",
-            "https://s3.ap-southeast-1.amazonaws.com/tynab.wedding/image/2.webp",
-            //
-            "https://s3.ap-southeast-1.amazonaws.com/tynab.wedding/image/bank.webp",
-            //
-            "https://s3.ap-southeast-1.amazonaws.com/tynab.wedding/image/9394_1.webp",
-            "https://s3.ap-southeast-1.amazonaws.com/tynab.wedding/image/9736_1.webp",
-            "https://s3.ap-southeast-1.amazonaws.com/tynab.wedding/image/9541_1.webp",
-            "https://s3.ap-southeast-1.amazonaws.com/tynab.wedding/image/9205_1.webp",
-            "https://s3.ap-southeast-1.amazonaws.com/tynab.wedding/image/9289_1.webp",
-            "https://s3.ap-southeast-1.amazonaws.com/tynab.wedding/image/9067_1.webp",
-            "https://s3.ap-southeast-1.amazonaws.com/tynab.wedding/image/8968_1.webp",
-            "https://s3.ap-southeast-1.amazonaws.com/tynab.wedding/image/9134_1.webp",
-            "https://s3.ap-southeast-1.amazonaws.com/tynab.wedding/image/9473_1.webp",
-            "https://s3.ap-southeast-1.amazonaws.com/tynab.wedding/image/8659_1.webp",
-            "https://s3.ap-southeast-1.amazonaws.com/tynab.wedding/image/8829_1.webp",
-            "https://s3.ap-southeast-1.amazonaws.com/tynab.wedding/image/9570_1.webp",
-            "https://s3.ap-southeast-1.amazonaws.com/tynab.wedding/image/9716_1.webp",
-            "https://s3.ap-southeast-1.amazonaws.com/tynab.wedding/image/9648_1.webp",
-            "https://s3.ap-southeast-1.amazonaws.com/tynab.wedding/image/9704_1.webp",
-            //
-            "https://s3.ap-southeast-1.amazonaws.com/tynab.wedding/image/card.webp",
-            //
-            "https://s3.ap-southeast-1.amazonaws.com/tynab.wedding/image/9433.webp",
-        ];
+        const videos = [...document.querySelectorAll('video')];
+        const anyVideoPlaying = () => videos.some((v) => !v.paused && !v.ended);
 
-        function loadResourceSequentially(index = 0) {
-            if (index >= resources.length) return;
+        const syncAudioIcon = () => {
+            if (!audio) return;
+            toggleIcon?.classList.toggle('ri-volume-mute-fill', audio.paused);
+            toggleIcon?.classList.toggle('ri-volume-up-fill', !audio.paused);
+            toggleAudioBtn?.setAttribute('aria-label', audio.paused ? 'Play background music' : 'Pause background music');
+        };
+        audio?.addEventListener('play', syncAudioIcon);
+        audio?.addEventListener('pause', syncAudioIcon);
+        syncAudioIcon();
 
-            const link = document.createElement('link');
+        toggleAudioBtn?.addEventListener('click', () => {
+            if (!audio) return;
+            userMuted = !audio.paused;
+            userMuted ? audio.pause() : audio.play().catch(() => {});
+        });
 
-            link.rel = 'preload';
-            link.as = 'image';
-            link.href = resources[index];
+        videos.forEach((video) => {
+            video.addEventListener('play', () => {
+                videos.forEach((v) => v !== video && v.pause());
+                if (toggleAudioBtn) toggleAudioBtn.disabled = true;
+                audio?.pause();
+            });
 
-            link.onload = () => loadResourceSequentially(index + 1);
-            link.onerror = () => loadResourceSequentially(index + 1);
+            // 'pause' also fires right before 'ended', so one listener covers both
+            video.addEventListener('pause', () => {
+                if (anyVideoPlaying()) return;
+                if (toggleAudioBtn) toggleAudioBtn.disabled = false;
+                if (!userMuted) audio?.play().catch(() => {});
+            });
+        });
 
-            document.head.appendChild(link);
+        // "Together for" counter, counting up from the wedding ceremony
+        const togetherCounter = document.getElementById('together-counter');
+
+        if (togetherCounter) {
+            const since = Date.parse(togetherCounter.dataset.since);
+            const units = Object.fromEntries([...togetherCounter.querySelectorAll('[data-unit]')].map((el) => [el.dataset.unit, el]));
+            const pad = (n) => String(n).padStart(2, '0');
+
+            const renderTogether = () => {
+                const total = Math.max(0, Math.floor((Date.now() - since) / 1000));
+                const days = String(Math.floor(total / 86400));
+
+                units.days.textContent = days;
+                units.hours.textContent = pad(Math.floor(total / 3600) % 24);
+                units.minutes.textContent = pad(Math.floor(total / 60) % 60);
+                units.seconds.textContent = pad(total % 60);
+                togetherCounter.style.setProperty('--counter-chars', Math.max(2, days.length));
+            };
+
+            // re-arm just after each second boundary, so a late tick cannot skip or repeat a second
+            const tick = () => {
+                renderTogether();
+                setTimeout(tick, 1020 - ((Date.now() - since) % 1000));
+            };
+
+            tick();
         }
-
-        loadResourceSequentially();
     </script>
 
     <script src="wp-content/vendor/fancybox-5.0.36/fancybox.umd.js"></script>
